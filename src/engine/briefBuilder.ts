@@ -9,9 +9,15 @@ export function deriveTitle(request: string): string {
   const firstLine = request.split('\n').map((l) => l.trim()).find((l) => l.length > 0) ?? 'Untitled Project';
   const cleaned = firstLine.replace(/^(hi|hello|hey|dear)[^\n,]*[,!]?\s*/i, '');
   const subject = cleaned.match(/\b(?:website|web ?app|app|site|landing page|e-?commerce|online store|portfolio|blog|dashboard|platform)\b/i);
-  const projectNameMatch = request.match(/"([^"]{3,60})"/) || request.match(/\b(?:called|named|titled)\s+([A-Z][\w-]+(?:\s+[A-Z][\w-]+)?)/);
+  // Quoted phrases like "To be confirmed" are status markers, not project names.
+  const MARKER_PHRASES = /^(?:to be confirmed|tbd|to be decided|n\/?a|untitled(?: project)?)$/i;
+  const namedQuote = [...request.matchAll(/"([^"]{3,60})"/g)]
+    .map((m) => m[1])
+    .find((q) => !MARKER_PHRASES.test(q.trim()));
+  const namedByWord = request.match(/\b(?:called|named|titled)\s+([A-Z][\w-]+(?:\s+[A-Z][\w-]+)?)/);
+  const projectNameMatch: string | null | undefined = namedQuote ?? namedByWord?.[1];
 
-  if (projectNameMatch) return titleCase(projectNameMatch[1]);
+  if (projectNameMatch) return titleCase(projectNameMatch.trim());
   if (subject) return `${titleCase(subject[0])} Project`;
   const words = cleaned.split(/\s+/).slice(0, 6).join(' ').replace(/[,.;:!?]+$/, '');
   return words.length > 2 ? titleCase(words) : 'Untitled Project';

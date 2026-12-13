@@ -3,8 +3,8 @@
 ## Product intent & audience
 
 - BriefReady: full-stack web app (Vite + React) that turns vague/unclear project requests into structured outputs: project briefs, checklists, and clarifying client questions.
-- Target audience: people receiving unclear project requests (freelancers, agencies, product folks) who need to quickly formalize them.
-- Has an analysis engine that classifies requirements from sample requests; verified working as of this turn.
+- Target audience: people receiving unclear project requests (freelancers, agencies, product folks) who need to formalize them quickly.
+- Feature-complete as of this turn; production build and type checks pass.
 
 ## Brand personality & voice
 
@@ -12,20 +12,21 @@
 
 ## Visual design & UX direction
 
-- Tailwind CSS, React hooks, lucide-react icons (tooling per `.bolt/prompt`); no extra UI/icon packages unless requested.
-- Production-quality, non-cookie-cutter design expected (aesthetic per `.bolt/prompt`; specifics still to be shaped).
+- Tailwind CSS, React hooks, lucide-react icons (per `.bolt/prompt`); no extra UI/icon packages unless requested.
+- Home page: hero, features, how-it-works, trust sections.
+- Workspace: request textarea with validation, four example requests, list of recent saved analyses with delete.
+- Analysis results: five tabs — Overview (original request preserved verbatim, vague-term explanations), Requirements (color-coded Confirmed/Unclear/Missing with evidence quotes and filters), Project Brief (editable, copy, PDF export), Deliverables Checklist (checkboxes, progress bar, add/edit/delete), Client Questions (High/Medium/Low priority, editable, copyable).
 
 ## Decisions, constraints & rationale
 
-- Stack: vite-react template, JSX, Tailwind, lucide-react; `@/` path alias for imports.
-- **White-labeling requirement (user request):** the published site must not display "Made in Bolt" or any other builder-detection traces. Done: removed two social-sharing metadata image links pointing at bolt.new; audited all app files and configs to confirm no other builder references remain. App presents purely as BriefReady.
-- Note for future changes: any new metadata, OG tags, or page titles should avoid builder references.
+- Stack: vite-react template, JSX, Tailwind, lucide-react; `@/` path alias.
+- White-labeling: no "Made in Bolt" or builder-detection traces in the published site. Removed bolt.new social-sharing metadata links; audited files/configs. Any new metadata, OG tags, or page titles must avoid builder references.
+- Title generation bug fixed: engine previously used the first quoted phrase from a request as project title, so the marker phrase "To be confirmed" leaked into titles. Titles now skip status markers; the two affected saved projects were corrected; regression test covers both cases.
+- Persistence: analyses auto-save to a database; save/load, editing checklist items/questions/brief, deletion, and cascade cleanup verified end to end against the live database.
 - GitHub integration: user connects GitHub at account level in Bolt (assistant cannot); repo creation via Bolt's GitHub dialog (suggested name: `briefready`, private initially).
-- Production build verified passing; analysis engine verified against sample requests.
-- No actual credentials stored in memory; auth/secure-storage references stay high-level only.
+- No credentials stored in memory; auth/secure-storage references stay high-level only.
 
 ## Open questions & assumptions
 
-- End-to-end persistence test was pending at last turn — confirm completion and result.
-- Persistence/storage mechanism for briefs not yet documented (backend/DB details unconfirmed).
-- Whether user wants repo public or private long-term; deployment target not yet discussed.
+- Repo connection details for GitHub still to be provided once user connects GitHub in Bolt.
+- Whether repo stays private long-term; deployment target not yet discussed.
