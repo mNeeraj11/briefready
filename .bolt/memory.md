@@ -21,6 +21,7 @@
 
 - Stack: vite-react template, JSX, Tailwind, lucide-react; `@/` path alias.
 - White-labeling: no "Made in Bolt" or builder-detection traces in the published site. Removed bolt.new social-sharing metadata links; audited files/configs. Any new metadata, OG tags, or page titles must avoid builder references.
+- Floating "Made in Bolt" badge: confirmed it is injected by Bolt's hosting platform, not app code — not removable via the codebase. It disappears on any paid plan; user informed (support link: bolt.new plans/hosting docs). Codebase remains clean.
 - Title generation bug fixed: engine previously used the first quoted phrase from a request as project title, so the marker phrase "To be confirmed" leaked into titles. Titles now skip status markers; the two affected saved projects were corrected; regression test covers both cases.
 - Persistence: analyses auto-save to a database; save/load, editing checklist items/questions/brief, deletion, and cascade cleanup verified end to end against the live database.
 - GitHub integration: user connects GitHub at account level in Bolt (assistant cannot); repo creation via Bolt's GitHub dialog (suggested name: `briefready`, private initially).
@@ -30,3 +31,4 @@
 
 - Repo connection details for GitHub still to be provided once user connects GitHub in Bolt.
 - Whether repo stays private long-term; deployment target not yet discussed.
+- Whether user will upgrade to a paid Bolt plan to remove the hosting badge.
